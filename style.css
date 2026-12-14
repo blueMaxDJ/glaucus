@@ -1,0 +1,332 @@
+:root {
+  --paper: #f6f3ec;
+  --side: #e8e2d6;
+  --ink: #1a211e;
+  --muted: #4c574f;
+  --line: #d4ccbe;
+  --line-strong: #b7ad9d;
+  --sea: #1d4e4a;
+  --sea-deep: #143936;
+  --serif: "Newsreader", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --sans: "Public Sans", "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+::selection { background: #c9ddd8; }
+
+:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 3px;
+}
+
+a { color: var(--sea-deep); }
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  transform: translateY(-150%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.4rem 0.7rem;
+  z-index: 2;
+}
+
+.skip:focus { transform: none; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow: auto;
+  padding: 1.75rem 1.35rem 1.5rem;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0.3rem 0 0;
+  font-family: var(--serif);
+  font-weight: 560;
+  font-size: 2.35rem;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.lede {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+.search { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.search span {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+input[type="search"] {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  padding: 0.5rem 0.65rem;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.filters button {
+  font: inherit;
+  font-size: 0.98rem;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.38rem 0.5rem;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filters button span {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--sea);
+  color: #f6f3ec;
+}
+
+.filters button[aria-pressed="true"] span { color: #d5e4e0; }
+
+#status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.side-links {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.side-links a { white-space: nowrap; }
+
+.main {
+  padding: 2.4rem 2.5rem 4rem;
+  max-width: 980px;
+}
+
+.group { margin: 0 0 2.4rem; }
+
+.group[hidden],
+.entry[hidden],
+#empty[hidden] { display: none !important; }
+
+.group-head {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.75rem;
+  margin-bottom: 0.15rem;
+}
+
+.group-head h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.group-head p {
+  margin: 0.35rem 0 0;
+  max-width: 40rem;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  gap: 0.35rem 1rem;
+  padding: 1.15rem 0.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--sea);
+  padding-top: 0.12rem;
+}
+
+h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 560;
+  font-size: 1.55rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+h3 a {
+  color: var(--ink);
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
+h3 a:hover { text-decoration-color: var(--sea); color: var(--sea-deep); }
+
+.aka {
+  font-family: "Noto Sans Telugu", "Nirmala UI", sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.72em;
+  color: var(--muted);
+}
+
+.slug {
+  margin: 0.2rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.summary {
+  margin: 0.45rem 0 0;
+  max-width: 42rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+}
+
+.links a { font-weight: 600; }
+
+.facts {
+  margin: 0.2rem 0 0;
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+#empty {
+  margin: 2rem 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25rem;
+}
+
+.colophon {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 860px) {
+  .layout { display: block; }
+
+  .side {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 1.35rem 1.15rem 1.15rem;
+  }
+
+  h1 { font-size: 2.1rem; }
+
+  .filters { flex-direction: row; flex-wrap: wrap; }
+
+  .filters button { width: auto; }
+
+  .side-links { margin-top: 0.25rem; flex-direction: row; gap: 1rem; }
+
+  .main { padding: 1.5rem 1.15rem 3rem; }
+}
+
+@media (max-width: 640px) {
+  .entry { grid-template-columns: 2.2rem minmax(0, 1fr); }
+
+  .facts {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  .side { display: none; }
+  .layout { display: block; }
+  .entry, .group { break-inside: avoid; }
+  a { text-decoration: underline; }
+}
