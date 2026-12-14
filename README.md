@@ -1,6 +1,6 @@
 # Public repositories
 
-A catalog of the public work on [github.com/blueMaxDJ](https://github.com/blueMaxDJ). The same list is the site in [`index.html`](index.html): short descriptions, five groups, and a link to each live site and its source.
+A catalog of the public work on [github.com/blueMaxDJ](https://github.com/blueMaxDJ). The same list is the site in [`index.html`](index.html): short descriptions, four groups, and a link to each live site and its source.
 
 Collected by hand in December 2026. Private repositories are omitted.
 
@@ -97,42 +97,6 @@ A Magic Formula screener, a tax-aware rebalancer, and plain-English options guid
 Wireless systems, satellite links, radar imaging, and a résumé.
 
 [Live site](https://bluemaxdj.github.io/) · [Code](https://github.com/blueMaxDJ/blueMaxDJ.github.io)
-
-## Earlier repositories
-
-Campsite alerts, a sorting notebook, Emacs notes, and a 2018 résumé.
-
-### [Campsite alerts](https://github.com/blueMaxDJ/a1BadC0ffee)
-
-`a1BadC0ffee` · Python · 2017
-
-Python scripts that check Recreation.gov for open campsites and Glacier National Park lodges for open rooms, then send a Telegram note.
-
-[Code](https://github.com/blueMaxDJ/a1BadC0ffee)
-
-### [Sort notebook](https://github.com/blueMaxDJ/pythonCode)
-
-`pythonCode` · Jupyter · 2020
-
-A Jupyter notebook that sorts an array of 0s, 1s, and 2s.
-
-[Code](https://github.com/blueMaxDJ/pythonCode)
-
-### [Emacs setup](https://github.com/blueMaxDJ/utils)
-
-`utils` · Emacs Lisp · 2018
-
-A personal Emacs configuration, kept with two Bitcoin books.
-
-[Code](https://github.com/blueMaxDJ/utils)
-
-### [Résumé sources](https://github.com/blueMaxDJ/resume)
-
-`resume` · TeX · 2018
-
-LaTeX source and PDFs for a 2018 résumé and a short bio. The current résumé is on the personal site.
-
-[Code](https://github.com/blueMaxDJ/resume)
 
 ## Publish
 
